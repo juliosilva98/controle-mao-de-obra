@@ -1444,7 +1444,7 @@ async function painelAdicionar(r, itens){
   const desenhar = () => {
     const termo = st.busca.toLowerCase();
     const lista = C.trabalhadores.filter(t => { const em = byId('empresas', t.empresa_id);
-      return t.ativo && !em.por_funcao && (!hr.on || em.aceita_hora || em.propria) && (em.propria || funcoesDe(t.id).includes(st.funcao)) && !nesta.has(t.id) && (!termo || t.nome.toLowerCase().includes(termo) || em.nome.toLowerCase().includes(termo)); });
+      return t.ativo && (!hr.on || em.aceita_hora || em.propria) && (em.propria || funcoesDe(t.id).includes(st.funcao)) && !nesta.has(t.id) && (!termo || t.nome.toLowerCase().includes(termo) || em.nome.toLowerCase().includes(termo)); });
     const cartao = t => {
       const em = byId('empresas', t.empresa_id);
       const conf = doDia.find(i => i.trabalhador_id === t.id && sobrepoe(faixaNova(), faixaDe(i)));
